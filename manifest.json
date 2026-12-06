@@ -1,0 +1,17 @@
+{
+  "name": "MINORIS COFFEE — Актобе",
+  "short_name": "Minoris Coffee",
+  "description": "Кофейня Minoris Coffee в Актобе. Меню, акции, 2ГИС и быстрый заказ в WhatsApp.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d1b2a",
+  "theme_color": "#0d1b2a",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "assets/images/ig-avatar.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    }
+  ]
+}
