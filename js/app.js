@@ -52,7 +52,12 @@
   }
 
   /* ---------- WhatsApp ---------- */
-  const waLink = (text) => `https://wa.me/${state.data.settings.whatsappNumber}?text=${encodeURIComponent(text)}`;
+  // Телефон → приложение WhatsApp; компьютер → сразу WhatsApp Web (без страницы «Открыть приложение»)
+  const IS_MOBILE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  const waLink = (text) => {
+    const n = state.data.settings.whatsappNumber, t = encodeURIComponent(text);
+    return IS_MOBILE ? `https://wa.me/${n}?text=${t}` : `https://web.whatsapp.com/send?phone=${n}&text=${t}`;
+  };
   function bindWa() {
     $$("[data-wa]").forEach((a) => (a.href = waLink(state.data.settings.whatsappDefaultMessage)));
   }
