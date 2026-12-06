@@ -148,7 +148,18 @@
         merged[target] = v;
       }
     });
-    if (merged.phoneDisplay) merged.phoneRaw = "+" + merged.phoneDisplay.replace(/[^\d]/g, "");
+    // Телефон: принимаем любой формат (8 778…, +7 778…, 7778…), мусор вроде #ERROR! отбрасываем
+    const fmtPhone = (raw) => {
+      let d = String(raw || "").replace(/\D/g, "");
+      if (d.length === 11 && d[0] === "8") d = "7" + d.slice(1);
+      if (d.length === 10) d = "7" + d;
+      if (d.length !== 11) return null;
+      return { raw: "+" + d, display: `+${d[0]} ${d.slice(1, 4)} ${d.slice(4, 7)} ${d.slice(7, 9)} ${d.slice(9)}` };
+    };
+    const ph = fmtPhone(merged.phoneDisplay) || fmtPhone(fb.phoneDisplay);
+    if (ph) { merged.phoneDisplay = ph.display; merged.phoneRaw = ph.raw; }
+    const wa = String(merged.whatsappNumber || "").replace(/\D/g, "");
+    merged.whatsappNumber = wa.length >= 10 ? wa : fb.whatsappNumber;
     return merged;
   }
 
