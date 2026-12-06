@@ -192,7 +192,10 @@
         hoursText: String(pick(row, ["график", "hours", "hourstext"]) || fb.hoursText).trim(),
         openHour: Number.isFinite(openH) ? openH : fb.openHour,
         closeHour: Number.isFinite(closeH) ? closeH : fb.closeHour,
-        rating: String(pick(row, ["рейтинг", "rating"]) || fb.rating).trim(),
+        rating: (() => {
+          const r = String(pick(row, ["рейтинг", "rating"])).trim().replace(",", ".");
+          return /^\d(\.\d)?\*?$/.test(r) ? r : fb.rating; // таблица иногда превращает 4.9 в дату
+        })(),
         phone: String(pick(row, ["телефон", "phone"]) || fb.phone).trim(),
         lat: num(pick(row, ["широта", "lat"]), fb.lat),
         lng: num(pick(row, ["долгота", "lng"]), fb.lng),
