@@ -352,6 +352,7 @@ a.proof:hover { background: rgba(255,255,255,.11); }
 .footer a:hover { color: var(--latte); }
 .footer .logo { display: flex; color: #fff; }
 .footer__slogan { margin: 16px 0 0; }
+.footer__seo { margin: 12px 0 0; font-size: 12.5px; opacity: .6; max-width: 420px; line-height: 1.5; }
 .footer__br { margin-bottom: 12px; }
 .footer__br b { color: #fff; display: block; }
 .footer__bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid rgba(255,255,255,.08); margin-top: 40px; padding-top: 22px; font-size: 13px; }
