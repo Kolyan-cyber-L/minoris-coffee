@@ -168,7 +168,7 @@ a.proof:hover { background: rgba(255,255,255,.11); }
 .hv-badge--syrup { right: 6%; bottom: 6%; }
 .hv-badge--sixth { left: 6%; top: 10%; background: var(--latte); }
 .hv-ring { position: absolute; width: 150px; height: 150px; right: 2%; top: -4%; animation: spin 22s linear infinite; }
-.hv-ring text { fill: rgba(255,255,255,.55); font-size: 15px; letter-spacing: 3px; font-family: var(--font-d); }
+.hv-ring text { fill: rgba(255,255,255,.55); font-size: 12px; font-family: var(--font-d); }
 
 .marquee { margin-top: clamp(40px, 6vw, 70px); border-top: 1px solid rgba(255,255,255,.08); padding: 22px 0; overflow: hidden; }
 .marquee__track { display: flex; gap: 56px; white-space: nowrap; width: max-content; animation: slide 30s linear infinite; }
