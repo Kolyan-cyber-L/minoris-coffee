@@ -83,7 +83,8 @@
 
   function parseMenuRows(rows, fallbackMenu) {
     const byName = {};
-    fallbackMenu.forEach((m) => (byName[m.name.toLowerCase()] = m));
+    const norm = (t) => String(t).toLowerCase().replace(/ё/g, "е").replace(/[^a-zа-я0-9]/g, "");
+    fallbackMenu.forEach((m) => [m.name, ...(m.aliases || [])].forEach((n) => (byName[norm(n)] = m)));
     const defaultImg = fallbackMenu[0] ? fallbackMenu[0].image : "";
     const parsed = [];
     rows.forEach((row, index) => {
@@ -101,7 +102,7 @@
       if (p450) prices["450 мл"] = p450;
       if (!p250 && !p350 && !p450 && pSingle) prices[unit] = pSingle;
       if (!Object.keys(prices).length) return;
-      const fb = byName[name.toLowerCase()];
+      const fb = byName[norm(name)];
       parsed.push({
         id: `sheet_${index}_${name.toLowerCase().replace(/[^a-zа-яё0-9]/gi, "")}`,
         category: String(pick(row, ["категория", "category", "раздел"]) || "Меню").trim(),
