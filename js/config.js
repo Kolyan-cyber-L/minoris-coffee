@@ -5,8 +5,8 @@
  * https://docs.google.com/spreadsheets/d/ВОТ_ЭТОТ_КОД/edit
  */
 window.MINORIS_CONFIG = {
-  // Вставьте ID Google Таблицы владельца (пока пусто — используются встроенные актуальные данные)
-  GOOGLE_SHEET_ID: "",
+  // ID подключённой Google Таблицы «Minoris Coffee — Управление сайтом»
+  GOOGLE_SHEET_ID: "1Su_pmQ0OYu7BlmniiJYSxiS5N_PROCI_Z5eSO8Crsgw",
 
   // Названия листов внутри Google Таблицы
   SHEETS: {
