@@ -2,705 +2,356 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MINORIS COFFEE — Кофейня в Актобе | Алысқа қара · 2ГИС 4.9 · 07:00–03:00</title>
-  <meta
-    name="description"
-    content="Кофейня Minoris Coffee в Актобе: свежеобжаренный кофе, авторский раф, Bubble Tea, свежая выпечка. Сироп в подарок к каждому кофе, каждый 6-й кофе бесплатно. Флагман у ГМ «Дина» 07:00–03:00 и ТЦ Dalida Center."
-  />
-  <meta property="og:title" content="MINORIS COFFEE — Кофейня в Актобе (07:00–03:00)" />
-  <meta
-    property="og:description"
-    content="Алысқа қара. Авторский кофе, Bubble Tea и десерты в Актобе. Рейтинг 4.9 в 2ГИС. Заказ в WhatsApp за 1 клик."
-  />
-  <meta property="og:image" content="assets/images/hero-cups-carrier.jpg" />
-  <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#0d1b2a" />
-
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Minoris Coffee — кофейня в Актобе · заказ в WhatsApp</title>
+  <meta name="description" content="Minoris Coffee — кофейня в Актобе: флагман у ГМ «Дина» (07:00–03:00) и ТЦ Dalida Center. Капучино, раф, bubble tea, матча. Сироп в подарок к каждому кофе. Заказ в WhatsApp за минуту." />
+  <meta name="theme-color" content="#0d1726" />
+  <link rel="canonical" href="https://minoris-coffee2.vercel.app/" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/jpeg" href="assets/images/ig-avatar.jpg" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d1726'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-size='34' font-weight='900' text-anchor='middle' fill='%23e2b77d'%3EM%3C/text%3E%3C/svg%3E" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Minoris Coffee · Актобе" />
+  <meta property="og:description" content="Кофе, ради которого смотрят вдаль. Сироп в подарок, каждый 6-й кофе бесплатно, заказ в WhatsApp." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1514066558159-fc8c737ef259?auto=format&fit=crop&w=1200&h=630&q=75" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="css/styles.css?v=2" />
 
-  <!-- Структурированные данные для Google / Яндекс (Локальный бизнес) -->
   <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "CafeOrCoffeeShop",
-      "name": "Minoris Coffee",
-      "slogan": "Алысқа қара",
-      "telephone": "+77783337711",
-      "priceRange": "₸₸",
-      "servesCuisine": ["Кофе", "Bubble Tea", "Десерты", "Выпечка"],
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "пр. Алии Молдагуловой, 53а/1",
-        "addressLocality": "Актобе",
-        "addressCountry": "KZ"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 50.284005,
-        "longitude": 57.14551
-      },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "reviewCount": "202"
-      },
-      "sameAs": [
-        "https://www.instagram.com/minoriscoffee/",
-        "https://2gis.kz/aktobe/firm/70000001066380338"
-      ]
-    }
+  {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "name": "Minoris Coffee",
+    "url": "https://minoris-coffee2.vercel.app/",
+    "telephone": "+77783337711",
+    "servesCuisine": "Coffee",
+    "priceRange": "₸₸",
+    "sameAs": ["https://www.instagram.com/minoriscoffee/", "https://2gis.kz/aktobe/firm/70000001066380338"],
+    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "ratingCount": "202" },
+    "address": { "@type": "PostalAddress", "streetAddress": "пр. Алии Молдагуловой, 53а/1", "addressLocality": "Актобе", "addressCountry": "KZ" },
+    "geo": { "@type": "GeoCoordinates", "latitude": 50.284005, "longitude": 57.14551 },
+    "openingHoursSpecification": [{ "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "07:00", "closes": "03:00" }]
+  }
   </script>
 </head>
 <body>
-  <!-- Верхний акционный баннер (редактируется в Google Таблице) -->
-  <div class="promo-bar">
-    <div class="container promo-bar__inner">
-      <span class="promo-bar__dot" aria-hidden="true"></span>
-      <span id="promo-banner-text">
-        Сироп на выбор в подарок к каждому кофе · Каждый 6-й кофе бесплатно · Флагман у ГМ «Дина» открыт с 07:00 до 03:00
-      </span>
-    </div>
+  <a class="skip" href="#menu">Перейти к меню</a>
+
+  <!-- Бегущая строка с акциями -->
+  <div class="ticker" aria-label="Акции">
+    <div class="ticker__track" id="tickerTrack"></div>
   </div>
 
   <!-- Шапка -->
-  <header class="header">
-    <div class="container header__inner">
-      <a href="#" class="brand" aria-label="Minoris Coffee — На главную">
-        <div class="brand__logo">
-          <img src="assets/images/ig-avatar.jpg" alt="Логотип Minoris Coffee" />
-        </div>
-        <div>
-          <div class="brand__title" id="brand-name">MINORIS COFFEE</div>
-          <div class="brand__slogan" id="brand-slogan">алысқа қара · Актобе</div>
-        </div>
+  <header class="header" id="header">
+    <div class="container header__row">
+      <a href="#top" class="logo" aria-label="Minoris Coffee — на главную">
+        <span class="logo__mark">M</span>
+        <span class="logo__text"><b>MINORIS</b><small>coffee · aktobe</small></span>
       </a>
-
-      <nav class="nav" id="main-nav" aria-label="Основная навигация">
-        <a class="nav__link" href="#menu">Меню</a>
-        <a class="nav__link" href="#promos">Акции</a>
-        <a class="nav__link" href="#gallery">Атмосфера</a>
-        <a class="nav__link" href="#branches">Филиалы и 2ГИС</a>
-        <a class="nav__link" href="#reviews">Отзывы</a>
+      <nav class="nav" aria-label="Навигация">
+        <a href="#menu">Меню</a>
+        <a href="#promos">Акции</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#branches">Адреса</a>
       </nav>
-
       <div class="header__actions">
-        <div class="status-pill" id="live-status-pill" title="Статус флагмана у ГМ «Дина» по времени Актобе">
-          <span class="status-pill__dot"></span>
-          <span id="live-status-text">Открыто до 03:00</span>
-        </div>
-
-        <button class="cart-btn" id="open-cart-btn" type="button" aria-label="Открыть корзину заказа">
-          <span>Заказ</span>
-          <span class="cart-btn__count" id="cart-count">0</span>
+        <span class="status-pill" id="headerStatus"><i></i><span>…</span></span>
+        <button class="cart-btn" id="cartOpenBtn" aria-label="Открыть корзину">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.2 11.1a2 2 0 0 1-2 1.9H9.2a2 2 0 0 1-2-1.9L6 7Z"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7"/></svg>
+          <span class="cart-btn__count" id="cartCount">0</span>
         </button>
-
-        <button class="burger" id="burger-btn" type="button" aria-label="Открыть меню навигации">
-          ☰
-        </button>
+        <a class="btn btn--wa btn--sm hide-sm" data-wa href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.2-4.7-4.1-4.8-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3Z"/></svg>
+          WhatsApp
+        </a>
       </div>
     </div>
   </header>
 
-  <main>
-    <!-- Hero -->
+  <main id="top">
+    <!-- HERO -->
     <section class="hero">
+      <div class="hero__glow" aria-hidden="true"></div>
       <div class="container hero__grid">
-        <div>
-          <div class="hero__eyebrow">
-            <span>★ <strong id="hero-rating-val">4.9</strong> в 2ГИС</span>
-            <span>·</span>
-            <span>Актобе · 2 филиала</span>
-          </div>
-
-          <h1 class="hero__title">
-            Кофе, с которым <br />
-            <span>алысқа қара</span> — смотри вдаль
+        <div class="hero__copy">
+          <p class="eyebrow reveal"><span class="dot"></span>Coffee Roasters · Актобе</p>
+          <h1 class="hero__title reveal">
+            Кофе, ради&nbsp;которого <em>смотрят вдаль</em>
           </h1>
-
-          <p class="hero__subtitle">
-            Свежеобжаренный эспрессо, фирменный раф, Bubble Tea и тёплая витрина выпечки.
-            Сироп на выбор <strong>в подарок</strong> к каждому кофе, а <strong>каждый 6-й напиток — бесплатно</strong>.
+          <p class="hero__kz reveal" id="heroSlogan">алысқа қара</p>
+          <p class="hero__lead reveal">
+            Два кофе-бара в Актобе. Свежий эспрессо с 7 утра до 3 ночи,
+            сироп в подарок к каждому кофе и заказ в WhatsApp за минуту.
           </p>
-
-          <div class="hero__actions">
-            <a class="btn btn--gold" href="#menu">Выбрать напиток</a>
-            <a class="btn btn--wa" id="hero-wa-btn" href="#" target="_blank" rel="noopener">
-              <span>💬</span>
-              <span>Заказать в WhatsApp</span>
-            </a>
-            <a
-              class="btn btn--outline-light"
-              id="hero-2gis-btn"
-              href="https://2gis.kz/aktobe/firm/70000001066380338"
-              target="_blank"
-              rel="noopener"
-            >
-              <span>📍</span>
-              <span>Мы в 2ГИС</span>
+          <div class="hero__cta reveal">
+            <a href="#menu" class="btn btn--gold btn--lg">Собрать заказ</a>
+            <a href="#" data-wa target="_blank" rel="noopener" class="btn btn--ghost btn--lg">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>
+              Написать в WhatsApp
             </a>
           </div>
-
-          <div class="hero__stats">
-            <div class="stat-card">
-              <div class="stat-card__value">07:00–03:00</div>
-              <div class="stat-card__label">Флагман у ГМ «Дина»</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-card__value">4.9 ★</div>
-              <div class="stat-card__label" id="hero-rating-count">202 оценки в 2ГИС</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-card__value">6-й кофе</div>
-              <div class="stat-card__label">Бесплатно по карте</div>
-            </div>
+          <div class="hero__proof reveal">
+            <a class="proof" id="heroRating" href="https://2gis.kz/aktobe/firm/70000001066380338/tab/reviews" target="_blank" rel="noopener">
+              <b>4.9</b>
+              <span><i class="stars">★★★★★</i><small>202 оценки в 2ГИС</small></span>
+            </a>
+            <div class="proof proof--plain"><b>20 ч</b><span><small>флагман работает<br>07:00 — 03:00</small></span></div>
           </div>
         </div>
 
-        <div class="hero__visual">
-          <div class="hero__photo-frame">
-            <img
-              src="assets/images/hero-cups-carrier.jpg"
-              alt="Фирменные стаканы Minoris Coffee в крафтовой переноске"
-            />
-          </div>
+        <div class="hero__visual reveal" aria-hidden="true">
+          <div class="hv hv--main"><img src="https://images.unsplash.com/photo-1514066558159-fc8c737ef259?auto=format&fit=crop&w=900&q=75" alt="" fetchpriority="high" /></div>
+          <div class="hv hv--cup"><img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=500&q=75" alt="" /></div>
+          <div class="hv hv--ice"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=500&q=75" alt="" /></div>
+          <div class="hv-badge hv-badge--syrup">🎁 Сироп<br><b>в подарок</b></div>
+          <div class="hv-badge hv-badge--sixth"><b>6-й</b> кофе<br>бесплатно</div>
+          <svg class="hv-ring" viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#circ">MINORIS COFFEE · АЛЫСҚА ҚАРА · AKTOBE · </textPath></text></svg>
+        </div>
+      </div>
 
-          <a
-            href="https://2gis.kz/aktobe/firm/70000001066380338"
-            target="_blank"
-            rel="noopener"
-            class="hero__float-card hero__float-card--top"
-          >
-            <div class="gis-badge">2ГИС</div>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>Капучино</span><span>Раф</span><span>Bubble Tea</span><span>Матча</span><span>ICE латте</span><span>Тайский латте</span><span>Мохито</span><span>Флэт уайт</span>
+          <span>Капучино</span><span>Раф</span><span>Bubble Tea</span><span>Матча</span><span>ICE латте</span><span>Тайский латте</span><span>Мохито</span><span>Флэт уайт</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ХИТЫ -->
+    <section class="section hits" id="hits">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="kicker">Хиты Minoris</p>
+            <h2 class="h2">Что берут чаще всего</h2>
+          </div>
+          <div class="scroll-btns">
+            <button class="round-btn" data-scroll="hitsTrack" data-dir="-1" aria-label="Назад">←</button>
+            <button class="round-btn" data-scroll="hitsTrack" data-dir="1" aria-label="Вперёд">→</button>
+          </div>
+        </div>
+      </div>
+      <div class="hits__track" id="hitsTrack"></div>
+    </section>
+
+    <!-- МЕНЮ -->
+    <section class="section menu" id="menu">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="kicker">Меню и цены</p>
+            <h2 class="h2">Выберите напиток — мы&nbsp;приготовим к&nbsp;вашему приходу</h2>
+          </div>
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="menuSearch" placeholder="Найти: раф, матча, oreo…" autocomplete="off" />
+          </label>
+        </div>
+      </div>
+      <div class="chips-wrap" id="chipsWrap">
+        <div class="container"><div class="chips" id="menuChips" role="tablist"></div></div>
+      </div>
+      <div class="container">
+        <div class="menu__grid" id="menuGrid"></div>
+        <p class="menu__empty" id="menuEmpty" hidden>Ничего не нашлось. Напишите нам в WhatsApp, подскажем!</p>
+        <p class="menu__note">Цены в тенге. 🎁 — сироп на выбор бесплатно. Наличие выпечки уточнит бариста.</p>
+      </div>
+    </section>
+
+    <!-- АКЦИИ -->
+    <section class="section promos" id="promos">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="kicker">Акции</p>
+            <h2 class="h2">Приятные бонусы каждый день</h2>
+          </div>
+        </div>
+        <div class="promos__grid" id="promosGrid"></div>
+      </div>
+    </section>
+
+    <!-- АТМОСФЕРА -->
+    <section class="section vibe" id="vibe">
+      <div class="container vibe__grid">
+        <div class="vibe__quote">
+          <p class="kicker kicker--light">Философия Minoris</p>
+          <blockquote id="manifesto">«Богатство в идеях, а не в деньгах»</blockquote>
+          <p class="vibe__text">Эта фраза висит у нас на стене. Мы делаем место, где хорошо думается: тёплый свет, вайбовая музыка, внимательные бариста и кофе, который не стыдно взять с собой на важную встречу.</p>
+          <a class="btn btn--light" id="igLink" href="https://www.instagram.com/minoriscoffee/" target="_blank" rel="noopener">Instagram @minoriscoffee</a>
+        </div>
+        <div class="vibe__gallery" id="gallery"></div>
+      </div>
+    </section>
+
+    <!-- ОТЗЫВЫ -->
+    <section class="section reviews" id="reviews">
+      <div class="container">
+        <div class="reviews__top">
+          <div class="score">
+            <b id="ratingBig">4.9</b>
             <div>
-              <div class="hero__float-title">Рейтинг 4.9 / 5</div>
-              <div class="hero__float-sub">107 отзывов · Открыть карту →</div>
-            </div>
-          </a>
-
-          <div class="hero__float-card hero__float-card--bottom">
-            <div style="font-size: 1.45rem;">☕</div>
-            <div>
-              <div class="hero__float-title">Сироп в подарок</div>
-              <div class="hero__float-sub">К каждому кофе на ваш выбор</div>
+              <span class="stars stars--lg">★★★★★</span>
+              <p id="ratingCount">202 оценки в 2ГИС</p>
             </div>
           </div>
+          <div>
+            <p class="kicker">Отзывы гостей</p>
+            <h2 class="h2">Что говорят о нас в 2ГИС</h2>
+          </div>
+          <a class="btn btn--dark" href="https://2gis.kz/aktobe/firm/70000001066380338/tab/reviews" target="_blank" rel="noopener">Все отзывы в 2ГИС →</a>
         </div>
       </div>
+      <div class="reviews__track" id="reviewsTrack"></div>
     </section>
 
-    <!-- Полоса преимуществ -->
-    <section class="trust-strip" aria-label="Преимущества кофейни">
-      <div class="container trust-strip__list">
-        <div class="trust-strip__item"><span class="trust-strip__icon">✦</span> Сироп в подарок к каждому кофе</div>
-        <div class="trust-strip__item"><span class="trust-strip__icon">✦</span> Каждый 6-й кофе бесплатно</div>
-        <div class="trust-strip__item"><span class="trust-strip__icon">✦</span> Оплата Kaspi QR / Картой</div>
-        <div class="trust-strip__item"><span class="trust-strip__icon">✦</span> Pet-Friendly (можно с питомцем)</div>
-        <div class="trust-strip__item"><span class="trust-strip__icon">✦</span> Предзаказ в WhatsApp без очереди</div>
-      </div>
-    </section>
-
-    <!-- Интерактивная витрина 1: Кофе вид сверху (в стиле coffee flavours) -->
-    <section class="flavours-section" id="coffee-flavours" aria-label="Вкусы классического кофе">
-      <div class="container">
-        <div class="flavours-card">
-          <div class="flavours-card__media">
-            <div class="flavours-card__brand">☕ minoris flavours</div>
-            <img
-              id="flavour-img"
-              class="flavours-card__img"
-              src="assets/images/menu/cappuccino-top.jpg"
-              alt="Капучино вид сверху"
-            />
-          </div>
-
-          <div class="flavours-dots" id="flavour-dots" role="tablist" aria-label="Выбор кофейного напитка"></div>
-
-          <div class="flavours-card__content">
-            <div class="flavours-card__counter" id="flavour-counter">
-              <span class="flavours-card__cur">01</span>
-              <span class="flavours-card__sep">/</span>
-              <span class="flavours-card__tot">05</span>
-            </div>
-
-            <h2 class="flavours-card__title" id="flavour-title">Капучино</h2>
-            <p class="flavours-card__desc" id="flavour-desc">
-              Бархатная молочная пенка и насыщенный двойной баланс свежеобжаренного эспрессо.
-            </p>
-
-            <div class="flavours-card__meta">
-              <span class="flavours-card__price" id="flavour-price">от 1 090 ₸</span>
-              <span class="flavours-card__syrup" id="flavour-syrup">+ сироп в подарок</span>
-            </div>
-
-            <div class="flavours-card__actions">
-              <button class="btn btn--flavour" id="flavour-order-btn" type="button">
-                Добавить в заказ
-              </button>
-              <div class="flavours-arrows">
-                <button class="flavour-arrow" id="flavour-prev" type="button" aria-label="Предыдущий кофе">↑</button>
-                <button class="flavour-arrow" id="flavour-next" type="button" aria-label="Следующий кофе">↓</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Интерактивная витрина 2: Bubble Tea в тёмном стиле Glacé -->
-    <section class="glace-section" id="bubble-showcase" aria-label="Коллекция Bubble Tea">
-      <div class="glace-bg-glow" id="glace-glow" aria-hidden="true"></div>
-      <div class="glace-bg-word" id="glace-bg-word" aria-hidden="true">Oreo Pop</div>
-
-      <div class="container glace-grid">
-        <div class="glace-left">
-          <div class="glace-eyebrow">Minoris Signature · Bubble Tea</div>
-          <h2 class="glace-title" id="glace-title">Oreo Pop<br />&amp; Boba Cream</h2>
-          <p class="glace-desc" id="glace-desc">
-            Фирменный сливочный Bubble Tea с тапиокой, шоколадными вихрями, воздушными сливками и хрустящей крошкой Oreo.
-          </p>
-          <div class="glace-price-row">
-            <span class="glace-price" id="glace-price">2 100 ₸</span>
-            <span class="glace-vol">450 мл · со льдом</span>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-            <button class="btn glace-btn" id="glace-order-btn" type="button">Заказать сейчас</button>
-            <a class="btn btn--outline-light btn--sm" href="#menu">Всё меню →</a>
-          </div>
-        </div>
-
-        <div class="glace-center">
-          <div class="glace-cup-wrap">
-            <img
-              id="glace-img"
-              class="glace-cup-img"
-              src="assets/images/menu/bubble-oreo.jpg"
-              alt="Oreo Pop Bubble Tea"
-            />
-          </div>
-        </div>
-
-        <div class="glace-right">
-          <h3 class="glace-subhead">Свежая тапиока,<br /><em>кристальный лёд</em></h3>
-          <p class="glace-right-desc">
-            Готовим каждый стакан сразу после заказа: мягкие жемчужины боба, отборное молоко и натуральные ягодные соусы.
-          </p>
-          <div class="glace-thumbs" id="glace-thumbs" role="tablist" aria-label="Вкусы Bubble Tea"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Интерактивное меню -->
-    <section class="section" id="menu">
+    <!-- ФИЛИАЛЫ -->
+    <section class="section branches" id="branches">
       <div class="container">
         <div class="section__head">
           <div>
-            <div class="section__eyebrow">Актуальное меню Minoris</div>
-            <h2 class="section__title">Выберите напиток и оформите в WhatsApp</h2>
-            <p class="section__desc">
-              Соберите заказ прямо на сайте — выберите объём и бесплатный сироп, а мы подготовим напитки к вашему приходу.
-            </p>
+            <p class="kicker">Адреса</p>
+            <h2 class="h2">Два кофе-бара в Актобе</h2>
           </div>
-          <a class="btn btn--outline-dark btn--sm" id="menu-wa-direct" href="#" target="_blank" rel="noopener">
-            Нужна помощь с выбором? Написать бариста →
-          </a>
+          <a class="btn btn--outline" id="allBranches2gis" href="https://2gis.kz/aktobe/branches/70000001066380337" target="_blank" rel="noopener">Все филиалы в 2ГИС</a>
         </div>
-
-        <div class="menu-toolbar">
-          <div class="category-tabs" id="category-tabs" role="tablist" aria-label="Категории меню"></div>
-          <div class="menu-search">
-            <span class="menu-search__icon" aria-hidden="true">🔍</span>
-            <input
-              type="search"
-              id="menu-search-input"
-              placeholder="Найти раф, латте, матча, Bubble Tea..."
-              aria-label="Поиск по меню"
-            />
-          </div>
-        </div>
-
-        <div class="menu-grid" id="menu-grid"></div>
-      </div>
-    </section>
-
-    <!-- Акции и программа лояльности -->
-    <section class="section section--dark" id="promos">
-      <div class="container">
-        <div class="section__head">
-          <div>
-            <div class="section__eyebrow">Выгода и бонусы</div>
-            <h2 class="section__title">Больше, чем просто кофе с собой</h2>
-            <p class="section__desc">
-              Дарим сиропы, угощаем шестой чашкой и остаёмся открытыми до 3 часов ночи, когда городу нужен кофе.
-            </p>
-          </div>
-        </div>
-
-        <div class="promos-grid" id="promos-grid"></div>
-      </div>
-    </section>
-
-    <!-- Философия и Галерея (Instagram + 2ГИС) -->
-    <section class="section" id="gallery">
-      <div class="container">
-        <div class="story-banner">
-          <div>
-            <div class="section__eyebrow">Философия Minoris Coffee Roasters</div>
-            <blockquote class="story-banner__quote" id="brand-manifesto">
-              «Богатство в идеях, а не в деньгах»
-            </blockquote>
-            <p style="color: var(--text-muted); margin: 0 0 20px;">
-              В Minoris мы создаём пространство для тех, кто смотрит вдаль — <strong>алысқа қара</strong>.
-              Уютная музыка, улыбка бариста и честный вкус свежеобжаренного кофе с 7 утра до 3 ночи.
-            </p>
-            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-              <a
-                class="btn btn--navy btn--sm"
-                id="ig-profile-btn"
-                href="https://www.instagram.com/minoriscoffee/"
-                target="_blank"
-                rel="noopener"
-              >
-                Instagram @minoriscoffee →
-              </a>
-              <a
-                class="btn btn--outline-dark btn--sm"
-                href="https://www.threads.com/@minoriscoffee"
-                target="_blank"
-                rel="noopener"
-              >
-                Threads
-              </a>
-            </div>
-          </div>
-
-          <div class="story-banner__img">
-            <img
-              src="assets/images/quote-sign.jpg"
-              alt="Табличка в кофейне Minoris Coffee: Богатство в идеях, а не в деньгах"
-            />
-          </div>
-        </div>
-
-        <div class="section__head" style="margin-bottom: 22px;">
-          <div>
-            <div class="section__eyebrow">Реальные фото из Instagram и 2ГИС</div>
-            <h2 class="section__title">Атмосфера Minoris в кадре</h2>
-          </div>
-        </div>
-
-        <div class="gallery-grid" id="gallery-grid"></div>
-      </div>
-    </section>
-
-    <!-- Филиалы и карта 2ГИС -->
-    <section class="section section--warm" id="branches">
-      <div class="container">
-        <div class="section__head">
-          <div>
-            <div class="section__eyebrow">Локации и 2ГИС</div>
-            <h2 class="section__title">Наши кофейни в Актобе</h2>
-            <p class="section__desc">
-              Выберите ближайший филиал, посмотрите статус работы и постройте маршрут в приложении 2ГИС за одно нажатие.
-            </p>
-          </div>
-          <a
-            class="btn btn--gis btn--sm"
-            href="https://2gis.kz/aktobe/branches/70000001066380337"
-            target="_blank"
-            rel="noopener"
-          >
-            Все филиалы в 2ГИС →
-          </a>
-        </div>
-
-        <div class="branches-layout">
-          <div class="branches-list" id="branches-list"></div>
-
-          <div class="map-panel">
-            <div class="map-panel__header">
-              <div class="map-panel__title">
-                <span class="gis-badge" style="width: 30px; height: 30px; font-size: 0.72rem;">2ГИС</span>
-                <span id="map-selected-title">Флагман у ГМ «Дина» — пр. Алии Молдагуловой, 53а/1</span>
-              </div>
-              <a
-                class="btn btn--gis btn--sm"
-                id="map-open-2gis"
-                href="https://2gis.kz/aktobe/firm/70000001066380338"
-                target="_blank"
-                rel="noopener"
-              >
-                Открыть в 2ГИС
-              </a>
-            </div>
-            <div class="map-canvas" id="map-2gis"></div>
+        <div class="branches__grid">
+          <div class="branches__list" id="branchesList"></div>
+          <div class="map-card">
+            <div id="map" class="map" role="region" aria-label="Карта кофеен Minoris в Актобе"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Отзывы из 2ГИС -->
-    <section class="section" id="reviews">
-      <div class="container">
-        <div class="section__head">
-          <div>
-            <div class="section__eyebrow">Проверено в 2ГИС · Рейтинг 4.9</div>
-            <h2 class="section__title">Что говорят гости Minoris</h2>
-          </div>
-          <a
-            class="btn btn--outline-dark btn--sm"
-            href="https://2gis.kz/aktobe/firm/70000001066380338/tab/reviews"
-            target="_blank"
-            rel="noopener"
-          >
-            Все 107 отзывов в 2ГИС →
-          </a>
+    <!-- CTA -->
+    <section class="cta">
+      <div class="container cta__inner">
+        <div>
+          <p class="kicker kicker--light">Заказ без очереди</p>
+          <h2 class="h2 h2--light">Напишите — и кофе будет ждать вас готовым</h2>
         </div>
-
-        <div class="reviews-grid" id="reviews-grid"></div>
-      </div>
-    </section>
-
-    <!-- Финальный CTA -->
-    <section class="section" style="padding-top: 10px;">
-      <div class="container">
-        <div class="cta-band">
-          <div>
-            <div class="section__eyebrow" style="color: var(--gold-light);">Без очередей и ожидания</div>
-            <h2 class="cta-band__title">Готовы к идеальной чашке кофе?</h2>
-            <p class="cta-band__desc">
-              Напишите нам в WhatsApp — бариста подскажет лучший авторский напиток, уточнит свежую витрину и приготовит заказ точно к вашему приходу.
-            </p>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 12px;">
-            <a class="btn btn--wa" id="cta-wa-btn" href="#" target="_blank" rel="noopener">
-              💬 Заказать в WhatsApp
-            </a>
-            <a class="btn btn--outline-light" id="cta-phone-btn" href="tel:+77783337711">
-              📞 +7 778 333 77 11
-            </a>
-          </div>
+        <div class="cta__btns">
+          <a class="btn btn--wa btn--lg" data-wa href="#" target="_blank" rel="noopener">Заказать в WhatsApp</a>
+          <a class="btn btn--light btn--lg" id="ctaPhone" href="tel:+77783337711">+7 778 333 77 11</a>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Футер -->
   <footer class="footer">
-    <div class="container">
-      <div class="footer__grid">
-        <div>
-          <div class="brand" style="margin-bottom: 14px;">
-            <div class="brand__logo">
-              <img src="assets/images/ig-avatar.jpg" alt="Minoris Coffee" />
-            </div>
-            <div>
-              <div class="brand__title">MINORIS COFFEE</div>
-              <div class="brand__slogan">алысқа қара · Актобе</div>
-            </div>
-          </div>
-          <p style="font-size: 0.88rem; margin: 0; max-width: 300px;">
-            Кофейня свежеобжаренного кофе, авторских напитков, Bubble Tea и свежей выпечки в Актобе.
-          </p>
-        </div>
-
-        <div>
-          <h3 class="footer__heading">Навигация</h3>
-          <ul class="footer__links">
-            <li><a href="#menu">Меню и цены</a></li>
-            <li><a href="#promos">Акции и лояльность</a></li>
-            <li><a href="#gallery">Фотогалерея</a></li>
-            <li><a href="#branches">Филиалы и карта 2ГИС</a></li>
-            <li><a href="#reviews">Отзывы гостей</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 class="footer__heading">Филиалы (2ГИС)</h3>
-          <ul class="footer__links">
-            <li>
-              <a href="https://2gis.kz/aktobe/firm/70000001066380338" target="_blank" rel="noopener">
-                ГМ «Дина» · пр. Молдагуловой, 53а/1 (07:00–03:00)
-              </a>
-            </li>
-            <li>
-              <a href="https://2gis.kz/aktobe/firm/70000001085338424" target="_blank" rel="noopener">
-                ТЦ Dalida Center · пр. Кенеса Нокина, 34е (10:00–21:00)
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 class="footer__heading">Связь и соцсети</h3>
-          <ul class="footer__links">
-            <li><a id="footer-phone" href="tel:+77783337711">+7 778 333 77 11</a></li>
-            <li><a id="footer-wa" href="#" target="_blank" rel="noopener">WhatsApp (быстрый заказ)</a></li>
-            <li><a href="https://www.instagram.com/minoriscoffee/" target="_blank" rel="noopener">Instagram @minoriscoffee</a></li>
-            <li><a href="https://www.threads.com/@minoriscoffee" target="_blank" rel="noopener">Threads @minoriscoffee</a></li>
-          </ul>
-        </div>
+    <div class="container footer__grid">
+      <div>
+        <a href="#top" class="logo logo--light"><span class="logo__mark">M</span><span class="logo__text"><b>MINORIS</b><small>coffee · aktobe</small></span></a>
+        <p class="footer__slogan"><span id="footerSlogan">алысқа қара</span> — смотри вдаль</p>
       </div>
-
-      <div class="footer__bottom">
-        <span>© <span id="year-now">2026</span> Minoris Coffee · Актобе. Все права защищены.</span>
-        <button class="owner-trigger" id="open-owner-modal" type="button">
-          ⚙ Управление через Google Таблицу
-        </button>
+      <div>
+        <h4>Связь</h4>
+        <a id="footerPhone" href="tel:+77783337711">+7 778 333 77 11</a>
+        <a data-wa href="#" target="_blank" rel="noopener">WhatsApp</a>
+        <a id="footerIg" href="https://www.instagram.com/minoriscoffee/" target="_blank" rel="noopener">Instagram</a>
+        <a id="footerThreads" href="https://www.threads.com/@minoriscoffee" target="_blank" rel="noopener">Threads</a>
       </div>
+      <div id="footerBranches"><h4>Адреса</h4></div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© <span id="year"></span> Minoris Coffee · Актобе</span>
+      <span class="footer__credit">Фото напитков: Unsplash</span>
+      <button class="link-btn" id="adminOpen">Управление сайтом</button>
     </div>
   </footer>
 
+  <!-- Мобильная плашка корзины -->
+  <button class="cartbar" id="cartBar" hidden>
+    <span class="cartbar__count" id="cartBarCount">0</span>
+    <span class="cartbar__label">Оформить заказ</span>
+    <b id="cartBarTotal">0 ₸</b>
+  </button>
+
   <!-- Плавающая кнопка WhatsApp -->
-  <a
-    class="wa-fab"
-    id="floating-wa-btn"
-    href="#"
-    target="_blank"
-    rel="noopener"
-    aria-label="Заказать в WhatsApp"
-  >
-    <span class="wa-fab__pulse" aria-hidden="true"></span>
-    <span>💬</span>
-    <span class="wa-fab__text">Заказать в WhatsApp</span>
+  <a class="wa-float" data-wa href="#" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.2-4.7-4.1-4.8-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3Z"/></svg>
   </a>
 
-  <!-- Выдвижная корзина заказа -->
-  <div class="drawer-backdrop" id="cart-backdrop"></div>
-  <aside class="drawer" id="cart-drawer" aria-label="Корзина заказа">
-    <div class="drawer__header">
-      <h2 class="drawer__title">Ваш заказ в Minoris</h2>
-      <button class="icon-close" id="close-cart-btn" type="button" aria-label="Закрыть корзину">×</button>
+  <!-- Корзина -->
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="drawer" id="drawer" aria-label="Корзина" aria-hidden="true">
+    <div class="drawer__head">
+      <h3>Ваш заказ</h3>
+      <button class="icon-btn" id="cartCloseBtn" aria-label="Закрыть">✕</button>
     </div>
-
     <div class="drawer__body">
-      <div id="cart-items-container"></div>
-
-      <div class="order-form" id="order-form" style="display: none;">
-        <div class="field">
-          <label for="order-branch">Филиал или доставка</label>
-          <select id="order-branch"></select>
-        </div>
-
-        <div class="field">
-          <label for="order-time">Когда подготовить заказ?</label>
-          <select id="order-time">
-            <option value="Как можно скорее (10 мин)">Как можно скорее (~10 минут)</option>
-            <option value="Через 20 минут">Через 20 минут</option>
-            <option value="Через 30 минут">Через 30 минут</option>
-            <option value="К конкретному времени (укажу в чате)">К конкретному времени</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="order-name">Ваше имя (необязательно)</label>
-          <input type="text" id="order-name" placeholder="Например: Алия" />
-        </div>
-
-        <div class="field">
-          <label for="order-comment">Комментарий бариста</label>
-          <textarea id="order-comment" rows="2" placeholder="Например: альтернативное молоко, меньше льда..."></textarea>
-        </div>
+      <div id="cartItems" class="cart-items"></div>
+      <div id="cartEmpty" class="cart-empty">
+        <div class="cart-empty__icon">☕</div>
+        <p>Корзина пока пустая.<br>Добавьте напиток из меню.</p>
+        <button class="btn btn--dark" id="cartToMenu">Открыть меню</button>
       </div>
+
+      <form id="orderForm" class="order-form" hidden>
+        <fieldset>
+          <legend>Как получить</legend>
+          <div class="seg" id="pickupSeg"></div>
+          <label class="field" id="addressField" hidden>
+            <span>Адрес доставки</span>
+            <input type="text" id="address" placeholder="Улица, дом, подъезд, квартира" />
+          </label>
+        </fieldset>
+        <fieldset>
+          <legend>Когда</legend>
+          <div class="seg seg--wrap" id="timeSeg">
+            <button type="button" class="seg__btn is-active" data-time="Как можно скорее">Как можно скорее</button>
+            <button type="button" class="seg__btn" data-time="Через 15 минут">Через 15 мин</button>
+            <button type="button" class="seg__btn" data-time="Через 30 минут">Через 30 мин</button>
+            <button type="button" class="seg__btn" data-time="custom">Ко времени</button>
+          </div>
+          <label class="field" id="timeField" hidden><span>Время</span><input type="time" id="customTime" /></label>
+        </fieldset>
+        <label class="field"><span>Ваше имя</span><input type="text" id="custName" placeholder="Как к вам обращаться" autocomplete="given-name" /></label>
+        <label class="field"><span>Комментарий</span><textarea id="comment" rows="2" placeholder="Без сахара, на кокосовом молоке…"></textarea></label>
+      </form>
     </div>
-
-    <div class="drawer__footer">
-      <div class="drawer__total">
-        <span>Итого</span>
-        <span id="cart-total-sum">0 ₸</span>
-      </div>
-      <button class="btn btn--wa" id="send-wa-order-btn" type="button" style="width: 100%;">
-        💬 Отправить заказ в WhatsApp
+    <div class="drawer__foot" id="drawerFoot" hidden>
+      <div class="total"><span>Итого</span><b id="cartTotal">0 ₸</b></div>
+      <button class="btn btn--wa btn--block btn--lg" id="sendOrder">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>
+        Отправить заказ в WhatsApp
       </button>
+      <p class="drawer__hint">Откроется WhatsApp с готовым сообщением. Бариста подтвердит заказ.</p>
     </div>
   </aside>
 
-  <!-- Лайтбокс галереи -->
-  <div class="modal" id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
-    <div class="lightbox__box">
-      <button
-        class="icon-close"
-        id="close-lightbox-btn"
-        type="button"
-        style="position: absolute; top: -46px; right: 0;"
-        aria-label="Закрыть фото"
-      >
-        ×
-      </button>
-      <img id="lightbox-img" src="" alt="" />
-      <div class="lightbox__caption" id="lightbox-caption"></div>
+  <!-- Панель управления (?admin=1) -->
+  <div class="modal" id="adminModal" hidden>
+    <div class="modal__card">
+      <button class="icon-btn modal__close" id="adminClose" aria-label="Закрыть">✕</button>
+      <h3>Управление сайтом</h3>
+      <p class="muted">Меню, цены, акции, адреса и контакты меняются в Google Таблице, с телефона. Сайт подхватывает изменения в течение 5 минут.</p>
+      <div class="admin-status" id="adminStatus">Проверяю подключение…</div>
+      <div class="admin-actions">
+        <a class="btn btn--dark" id="adminSheetLink" href="#" target="_blank" rel="noopener">Открыть Google Таблицу</a>
+        <button class="btn btn--outline" id="adminRefresh">Обновить сейчас</button>
+      </div>
+      <details>
+        <summary>Подключить другую таблицу</summary>
+        <label class="field"><span>Ссылка или ID таблицы</span><input id="adminSheetInput" placeholder="https://docs.google.com/spreadsheets/d/…" /></label>
+        <button class="btn btn--outline btn--sm" id="adminSheetSave">Сохранить в этом браузере</button>
+      </details>
     </div>
   </div>
 
-  <!-- Модалка настройки Google Таблицы (для владельца с телефона) -->
-  <div class="modal" id="owner-modal" role="dialog" aria-modal="true" aria-label="Подключение Google Таблицы">
-    <div class="modal__box">
-      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
-        <h3 style="margin: 0; color: var(--navy);">Управление сайтом через Google Таблицу</h3>
-        <button
-          class="icon-close"
-          id="close-owner-modal"
-          type="button"
-          style="color: var(--navy); border-color: var(--border);"
-          aria-label="Закрыть окно"
-        >
-          ×
-        </button>
-      </div>
-
-      <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0;">
-        Владелец может менять цены, скрывать закончившиеся напитки, добавлять сезонное меню, акции и график работы прямо с телефона в приложении <strong>Google Таблицы</strong>.
-      </p>
-
-      <div
-        id="cms-status-box"
-        style="padding: 12px 14px; border-radius: 12px; background: var(--cream); border: 1px solid var(--border); font-size: 0.85rem; margin-bottom: 16px;"
-      >
-        Загрузка статуса...
-      </div>
-
-      <div class="field" style="margin-bottom: 12px;">
-        <label for="sheet-id-input">Ссылка на вашу Google Таблицу или её ID</label>
-        <input
-          type="text"
-          id="sheet-id-input"
-          placeholder="https://docs.google.com/spreadsheets/d/..."
-        />
-      </div>
-
-      <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px;">
-        <button class="btn btn--navy btn--sm" id="save-sheet-btn" type="button">Подключить и обновить</button>
-        <button class="btn btn--outline-dark btn--sm" id="refresh-sheet-btn" type="button">Обновить сейчас</button>
-        <button class="btn btn--outline-dark btn--sm" id="reset-sheet-btn" type="button">Сбросить на базовые</button>
-      </div>
-
-      <div style="font-size: 0.83rem; color: var(--text-muted); background: #f8fafc; padding: 14px; border-radius: 12px; border: 1px solid var(--border);">
-        <strong>Как подключить за 2 минуты:</strong>
-        <ol style="margin: 8px 0 0; padding-left: 18px; line-height: 1.6;">
-          <li>Загрузите файл <code>Minoris_Coffee_CMS.xlsx</code> на Google Диск и нажмите «Открыть в Google Таблицах».</li>
-          <li>Нажмите <strong>Настройки доступа → Все, у кого есть ссылка (Читатель)</strong>.</li>
-          <li>Вставьте ссылку выше (или пропишите ID таблицы в <code>js/config.js</code>) — готово!</li>
-        </ol>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast уведомление -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Скрипты приложения -->
-  <script src="js/config.js"></script>
-  <script src="js/default-data.js"></script>
-  <script src="js/sheets-cms.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/config.js?v=2"></script>
+  <script src="js/default-data.js?v=2"></script>
+  <script src="js/sheets-cms.js?v=2"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+  <script src="js/app.js?v=2" defer></script>
 </body>
 </html>

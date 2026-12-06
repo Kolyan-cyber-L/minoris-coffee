@@ -1,15 +1,18 @@
 /**
- * CMS-движок на базе Google Таблиц (Google Visualization API).
- * Позволяет владельцу менять меню, цены, акции, контакты и часы работы прямо с телефона
- * в приложении Google Таблицы без сервера, без платных тарифов и без программистов.
+ * CMS на Google Таблицах (публичный gviz endpoint, без сервера и без оплаты).
+ * Владелец меняет меню, цены, акции, контакты и часы работы с телефона в приложении Google Таблицы.
+ * Таблица должна быть открыта: «Все, у кого есть ссылка → Читатель».
  */
 (function () {
-  const CACHE_KEY = "minoris_sheets_cache_v1";
+  const CACHE_KEY = "minoris_sheets_cache_v2";
   const CUSTOM_SHEET_KEY = "minoris_custom_sheet_id_v1";
 
-  /**
-   * Извлекает ID Google Таблицы как из полной ссылки, так и из чистого ID.
-   */
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (_) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (_) {} },
+    del(k) { try { localStorage.removeItem(k); } catch (_) {} },
+  };
+
   function extractSheetId(input) {
     if (!input) return "";
     const trimmed = String(input).trim();
@@ -17,20 +20,16 @@
     return match ? match[1] : trimmed;
   }
 
-  /**
-   * Конвертирует ссылки Google Диска (которые владелец вставляет с телефона)
-   * в прямые URL картинок, отображаемые в <img>.
-   */
+  /** Ссылки Google Диска → прямые картинки. Старые локальные пути assets/... заменяются новыми фото. */
   function normalizeImageUrl(url, fallback) {
-    if (!url || !String(url).trim()) return fallback || "assets/images/cup-navy-logo.jpg";
+    if (!url || !String(url).trim()) return fallback;
     const clean = String(url).trim();
+    if (/^(\.\/)?assets\//.test(clean)) return fallback || clean;
     const driveMatch =
       clean.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9-_]+)/) ||
       clean.match(/drive\.google\.com\/open\?id=([a-zA-Z0-9-_]+)/) ||
       clean.match(/drive\.google\.com\/uc\?.*id=([a-zA-Z0-9-_]+)/);
-    if (driveMatch) {
-      return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
-    }
+    if (driveMatch) return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
     return clean;
   }
 
@@ -42,45 +41,33 @@
 
   function parsePrice(val) {
     if (val === undefined || val === null || val === "") return null;
-    const cleaned = String(val).replace(/[^\d]/g, "");
-    const num = parseInt(cleaned, 10);
+    const num = parseInt(String(val).replace(/[^\d]/g, ""), 10);
     return Number.isFinite(num) && num > 0 ? num : null;
   }
 
-  /**
-   * Загружает один лист Google Таблицы через публичный gviz endpoint (CORS разрешён).
-   */
   async function fetchSheetRows(sheetId, sheetName) {
     const url = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(
       sheetId
-    )}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(sheetName)}`;
-
+    )}/gviz/tq?tqx=out:json&headers=1&sheet=${encodeURIComponent(sheetName)}`;
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 7000);
-
     try {
       const resp = await fetch(url, { signal: controller.signal });
-      clearTimeout(timer);
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const text = await resp.text();
-      const startIdx = text.indexOf("{");
-      const endIdx = text.lastIndexOf("}");
-      if (startIdx === -1 || endIdx === -1) throw new Error("Некорректный ответ Google Sheets");
-      const json = JSON.parse(text.slice(startIdx, endIdx + 1));
+      const s = text.indexOf("{");
+      const e = text.lastIndexOf("}");
+      if (s === -1 || e === -1) throw new Error("Некорректный ответ Google Sheets");
+      const json = JSON.parse(text.slice(s, e + 1));
       if (json.status === "error") throw new Error("Лист не найден или нет публичного доступа");
-
-      const cols = (json.table.cols || []).map((c, idx) =>
-        (c.label || `col_${idx}`).trim().toLowerCase()
-      );
-      const rows = (json.table.rows || []).map((r) => {
+      const cols = (json.table.cols || []).map((c, i) => (c.label || `col_${i}`).trim().toLowerCase());
+      return (json.table.rows || []).map((r) => {
         const obj = {};
         (r.c || []).forEach((cell, i) => {
-          const key = cols[i] || `col_${i}`;
-          obj[key] = cell && cell.v !== null && cell.v !== undefined ? cell.v : "";
+          obj[cols[i] || `col_${i}`] = cell && cell.v !== null && cell.v !== undefined ? cell.v : "";
         });
         return obj;
       });
-      return rows;
     } finally {
       clearTimeout(timer);
     }
@@ -88,148 +75,112 @@
 
   function pick(row, keys) {
     for (const k of keys) {
-      const low = k.toLowerCase();
-      if (row[low] !== undefined && row[low] !== "") return row[low];
+      const v = row[k.toLowerCase()];
+      if (v !== undefined && v !== "") return v;
     }
     return "";
   }
 
   function parseMenuRows(rows, fallbackMenu) {
-    const fallbackByName = {};
-    fallbackMenu.forEach((m) => {
-      fallbackByName[m.name.toLowerCase()] = m;
-    });
-
+    const byName = {};
+    fallbackMenu.forEach((m) => (byName[m.name.toLowerCase()] = m));
+    const defaultImg = fallbackMenu[0] ? fallbackMenu[0].image : "";
     const parsed = [];
     rows.forEach((row, index) => {
       const name = String(pick(row, ["название", "name", "позиция", "товар"])).trim();
       if (!name) return;
-      const active = isTruthy(pick(row, ["активен", "active", "в наличии", "показывать"]), true);
-      if (!active) return;
-
-      const category = String(pick(row, ["категория", "category", "раздел"]) || "Меню").trim();
-      const description = String(pick(row, ["описание", "description", "состав"])).trim();
-      const badge = String(pick(row, ["бейдж", "badge", "метка", "тег"])).trim();
-      const allowSyrup = isTruthy(pick(row, ["сироп", "allow_syrup", "сироп в подарок"]), false);
-
+      if (!isTruthy(pick(row, ["активен", "active", "в наличии", "показывать"]), true)) return;
       const prices = {};
       const p250 = parsePrice(pick(row, ["цена 250", "250 мл", "price_250", "price250", "s"]));
       const p350 = parsePrice(pick(row, ["цена 350", "350 мл", "price_350", "price350", "m"]));
       const p450 = parsePrice(pick(row, ["цена 450", "450 мл", "price_450", "price450", "l"]));
       const pSingle = parsePrice(pick(row, ["цена", "price", "цена 1 шт", "price_unit"]));
-      const unitLabel = String(pick(row, ["объём", "объем", "unit", "размер"]) || "1 шт").trim();
-
+      const unit = String(pick(row, ["объём", "объем", "unit", "размер"]) || "1 шт").trim();
       if (p250) prices["250 мл"] = p250;
       if (p350) prices["350 мл"] = p350;
       if (p450) prices["450 мл"] = p450;
-      if (!p250 && !p350 && !p450 && pSingle) {
-        prices[unitLabel] = pSingle;
-      }
-      if (Object.keys(prices).length === 0) return;
-
-      const fb = fallbackByName[name.toLowerCase()];
-      const imageRaw = pick(row, ["фото", "image", "картинка", "photo"]);
-      const image = normalizeImageUrl(imageRaw, fb ? fb.image : "assets/images/cup-navy-logo.jpg");
-
+      if (!p250 && !p350 && !p450 && pSingle) prices[unit] = pSingle;
+      if (!Object.keys(prices).length) return;
+      const fb = byName[name.toLowerCase()];
       parsed.push({
-        id: `sheet_${index}_${name.toLowerCase().replace(/[^a-zа-я0-9]/gi, "")}`,
-        category,
+        id: `sheet_${index}_${name.toLowerCase().replace(/[^a-zа-яё0-9]/gi, "")}`,
+        category: String(pick(row, ["категория", "category", "раздел"]) || "Меню").trim(),
         name,
-        description,
+        description: String(pick(row, ["описание", "description", "состав"]) || (fb ? fb.description : "")).trim(),
         prices,
-        image,
-        badge,
-        allowSyrup,
+        image: normalizeImageUrl(pick(row, ["фото", "image", "картинка", "photo"]), fb ? fb.image : defaultImg),
+        badge: String(pick(row, ["бейдж", "badge", "метка", "тег"])).trim(),
+        allowSyrup: isTruthy(pick(row, ["сироп", "allow_syrup", "сироп в подарок"]), fb ? fb.allowSyrup : false),
         active: true,
       });
     });
-
-    return parsed.length > 0 ? parsed : fallbackMenu;
+    return parsed.length ? parsed : fallbackMenu;
   }
 
-  function parseSettingsRows(rows, fallbackSettings) {
-    const merged = { ...fallbackSettings };
+  function parseSettingsRows(rows, fb) {
+    const merged = { ...fb };
     const mapKey = {
-      "название": "brandName",
-      "brandname": "brandName",
-      "слоган": "slogan",
-      "slogan": "slogan",
-      "перевод слогана": "sloganTranslation",
-      "slogantranslation": "sloganTranslation",
-      "манифест": "manifesto",
-      "manifesto": "manifesto",
-      "телефон": "phoneDisplay",
-      "phonedisplay": "phoneDisplay",
-      "whatsapp": "whatsappNumber",
-      "whatsappnumber": "whatsappNumber",
-      "номер whatsapp": "whatsappNumber",
-      "сообщение whatsapp": "whatsappDefaultMessage",
-      "whatsappdefaultmessage": "whatsappDefaultMessage",
-      "instagram": "instagramUrl",
-      "instagramurl": "instagramUrl",
-      "баннер акции": "promoBanner",
-      "promobanner": "promoBanner",
-      "рейтинг 2гис": "ratingScore",
-      "ratingscore": "ratingScore",
-      "оценки 2гис": "ratingCount",
-      "ratingcount": "ratingCount",
-      "сиропы": "freeSyrups",
-      "freesyrups": "freeSyrups",
+      "название": "brandName", brandname: "brandName",
+      "слоган": "slogan", slogan: "slogan",
+      "перевод слогана": "sloganTranslation", slogantranslation: "sloganTranslation",
+      "манифест": "manifesto", manifesto: "manifesto",
+      "телефон": "phoneDisplay", phonedisplay: "phoneDisplay",
+      whatsapp: "whatsappNumber", whatsappnumber: "whatsappNumber", "номер whatsapp": "whatsappNumber",
+      "сообщение whatsapp": "whatsappDefaultMessage", whatsappdefaultmessage: "whatsappDefaultMessage",
+      instagram: "instagramUrl", instagramurl: "instagramUrl",
+      "баннер акции": "promoBanner", promobanner: "promoBanner",
+      "рейтинг 2гис": "ratingScore", ratingscore: "ratingScore",
+      "оценки 2гис": "ratingCount", ratingcount: "ratingCount",
+      "сиропы": "freeSyrups", freesyrups: "freeSyrups",
     };
-
     rows.forEach((row) => {
       const k = String(pick(row, ["ключ", "key", "параметр"])).trim().toLowerCase();
       const v = String(pick(row, ["значение", "value"])).trim();
-      if (!k || !v) return;
       const target = mapKey[k];
-      if (!target) return;
+      if (!k || !v || !target) return;
       if (target === "freeSyrups") {
-        merged.freeSyrups = v.split(",").map((s) => s.trim()).filter(Boolean);
+        merged.freeSyrups = v.split(",").map((s) => s.replace(/\(.*?\)/g, "").trim())
+          .filter((s) => s && !/^без/i.test(s));
       } else if (target === "whatsappNumber") {
         merged.whatsappNumber = v.replace(/[^\d]/g, "");
       } else {
         merged[target] = v;
       }
     });
-
-    if (merged.phoneDisplay) {
-      merged.phoneRaw = "+" + merged.phoneDisplay.replace(/[^\d]/g, "");
-    }
+    if (merged.phoneDisplay) merged.phoneRaw = "+" + merged.phoneDisplay.replace(/[^\d]/g, "");
     return merged;
   }
 
-  function parsePromosRows(rows, fallbackPromos) {
+  function parsePromosRows(rows, fb) {
     const parsed = [];
     rows.forEach((row, idx) => {
       const title = String(pick(row, ["заголовок", "title", "название"])).trim();
-      if (!title) return;
-      if (!isTruthy(pick(row, ["активен", "active"]), true)) return;
+      if (!title || !isTruthy(pick(row, ["активен", "active"]), true)) return;
       parsed.push({
         id: `promo_${idx}`,
         badge: String(pick(row, ["бейдж", "badge", "метка"]) || "Акция").trim(),
         title,
         description: String(pick(row, ["описание", "description"])).trim(),
-        ctaText: String(pick(row, ["кнопка", "cta", "ctatext"]) || "Узнать подробнее").trim(),
+        ctaText: String(pick(row, ["кнопка", "cta", "ctatext"]) || "Подробнее").trim(),
         ctaHref: String(pick(row, ["ссылка", "href", "ctahref"]) || "#menu").trim(),
-        accent: String(pick(row, ["стиль", "accent"]) || (idx % 2 === 0 ? "gold" : "navy")).trim(),
+        accent: String(pick(row, ["стиль", "accent"]) || ["gold", "navy", "espresso"][idx % 3]).trim(),
         active: true,
       });
     });
-    return parsed.length > 0 ? parsed : fallbackPromos;
+    return parsed.length ? parsed : fb;
   }
 
-  function parseBranchesRows(rows, fallbackBranches) {
+  function parseBranchesRows(rows, fbList) {
     const parsed = [];
     rows.forEach((row, idx) => {
       const name = String(pick(row, ["название", "name", "филиал"])).trim();
-      if (!name) return;
-      if (!isTruthy(pick(row, ["активен", "active"]), true)) return;
-      const fb = fallbackBranches[idx] || fallbackBranches[0];
-      const lat = parseFloat(String(pick(row, ["широта", "lat"])).replace(",", ".")) || fb.lat;
-      const lng = parseFloat(String(pick(row, ["долгота", "lng"])).replace(",", ".")) || fb.lng;
+      if (!name || !isTruthy(pick(row, ["активен", "active"]), true)) return;
+      const fb = fbList[idx] || fbList[0];
+      const num = (v, d) => parseFloat(String(v).replace(",", ".")) || d;
       const twoGisUrl = String(pick(row, ["ссылка 2гис", "2gis", "twogisurl"]) || fb.twoGisUrl).trim();
       const featuresRaw = String(pick(row, ["удобства", "features"]) || "").trim();
-
+      const openH = parseInt(pick(row, ["открытие", "openhour"]), 10);
+      const closeH = parseInt(pick(row, ["закрытие", "closehour"]), 10);
       parsed.push({
         ...fb,
         id: `branch_${idx}`,
@@ -238,128 +189,72 @@
         address: String(pick(row, ["адрес", "address"]) || fb.address).trim(),
         landmark: String(pick(row, ["ориентир", "landmark"]) || fb.landmark).trim(),
         hoursText: String(pick(row, ["график", "hours", "hourstext"]) || fb.hoursText).trim(),
-        openHour: parseInt(pick(row, ["открытие", "openhour"]), 10) || fb.openHour,
-        closeHour: parseInt(pick(row, ["закрытие", "closehour"]), 10) || fb.closeHour,
+        openHour: Number.isFinite(openH) ? openH : fb.openHour,
+        closeHour: Number.isFinite(closeH) ? closeH : fb.closeHour,
         rating: String(pick(row, ["рейтинг", "rating"]) || fb.rating).trim(),
         phone: String(pick(row, ["телефон", "phone"]) || fb.phone).trim(),
-        lat,
-        lng,
+        lat: num(pick(row, ["широта", "lat"]), fb.lat),
+        lng: num(pick(row, ["долгота", "lng"]), fb.lng),
         twoGisUrl,
-        twoGisReviewsUrl: twoGisUrl.endsWith("/tab/reviews") ? twoGisUrl : `${twoGisUrl}/tab/reviews`,
+        twoGisReviewsUrl: twoGisUrl.replace(/\/tab\/reviews$/, "") + "/tab/reviews",
         photo: normalizeImageUrl(pick(row, ["фото", "photo"]), fb.photo),
         features: featuresRaw ? featuresRaw.split(",").map((s) => s.trim()).filter(Boolean) : fb.features,
         isMain: idx === 0,
       });
     });
-    return parsed.length > 0 ? parsed : fallbackBranches;
+    return parsed.length ? parsed : fbList;
   }
 
   function getActiveSheetId() {
     const params = new URLSearchParams(window.location.search);
     const fromUrl = extractSheetId(params.get("sheet"));
-    if (fromUrl) {
-      localStorage.setItem(CUSTOM_SHEET_KEY, fromUrl);
-      return fromUrl;
-    }
-    const fromStorage = extractSheetId(localStorage.getItem(CUSTOM_SHEET_KEY));
+    if (fromUrl) { store.set(CUSTOM_SHEET_KEY, fromUrl); return fromUrl; }
+    const fromStorage = extractSheetId(store.get(CUSTOM_SHEET_KEY));
     if (fromStorage) return fromStorage;
     return extractSheetId(window.MINORIS_CONFIG && window.MINORIS_CONFIG.GOOGLE_SHEET_ID);
   }
 
   async function loadSiteData({ forceRefresh = false } = {}) {
-    const base = structuredClone(window.MINORIS_DEFAULT_DATA);
+    const base = JSON.parse(JSON.stringify(window.MINORIS_DEFAULT_DATA));
     const sheetId = getActiveSheetId();
-
     if (!sheetId) {
-      return {
-        data: base,
-        source: "local",
-        sheetId: "",
-        syncedAt: null,
-        statusMessage: "Работают встроенные данные Minoris Coffee (таблица ещё не подключена)",
-      };
+      return { data: base, source: "local", sheetId: "", syncedAt: null,
+        statusMessage: "Таблица не подключена: показаны встроенные данные" };
     }
 
-    const params = new URLSearchParams(window.location.search);
-    const bypassCache = forceRefresh || params.get("refresh") === "1";
-
-    if (!bypassCache) {
+    const bypass = forceRefresh || new URLSearchParams(location.search).get("refresh") === "1";
+    if (!bypass) {
       try {
-        const cachedRaw = localStorage.getItem(CACHE_KEY);
-        if (cachedRaw) {
-          const cached = JSON.parse(cachedRaw);
-          const ttlMs = ((window.MINORIS_CONFIG && window.MINORIS_CONFIG.CACHE_TTL_MINUTES) || 5) * 60 * 1000;
-          if (cached.sheetId === sheetId && Date.now() - cached.ts < ttlMs) {
-            return {
-              data: cached.data,
-              source: "sheets-cache",
-              sheetId,
-              syncedAt: new Date(cached.ts),
-              statusMessage: "Данные загружены из кэша Google Таблицы",
-            };
-          }
+        const cached = JSON.parse(store.get(CACHE_KEY) || "null");
+        const ttl = ((window.MINORIS_CONFIG && window.MINORIS_CONFIG.CACHE_TTL_MINUTES) || 5) * 60000;
+        if (cached && cached.sheetId === sheetId && Date.now() - cached.ts < ttl) {
+          return { data: cached.data, source: "sheets-cache", sheetId, syncedAt: new Date(cached.ts),
+            statusMessage: "Данные из кэша Google Таблицы" };
         }
-      } catch (_) {
-        // игнорируем битый кэш
-      }
+      } catch (_) {}
     }
 
-    const sheetsCfg = (window.MINORIS_CONFIG && window.MINORIS_CONFIG.SHEETS) || {
-      menu: "Menu",
-      settings: "Settings",
-      promos: "Promos",
-      branches: "Branches",
-    };
-
-    const results = await Promise.allSettled([
-      fetchSheetRows(sheetId, sheetsCfg.menu),
-      fetchSheetRows(sheetId, sheetsCfg.settings),
-      fetchSheetRows(sheetId, sheetsCfg.promos),
-      fetchSheetRows(sheetId, sheetsCfg.branches),
+    const cfg = (window.MINORIS_CONFIG && window.MINORIS_CONFIG.SHEETS) ||
+      { menu: "Menu", settings: "Settings", promos: "Promos", branches: "Branches" };
+    const r = await Promise.allSettled([
+      fetchSheetRows(sheetId, cfg.menu),
+      fetchSheetRows(sheetId, cfg.settings),
+      fetchSheetRows(sheetId, cfg.promos),
+      fetchSheetRows(sheetId, cfg.branches),
     ]);
+    const synced = [];
+    if (r[0].status === "fulfilled") { base.menu = parseMenuRows(r[0].value, base.menu); synced.push(cfg.menu); }
+    if (r[1].status === "fulfilled") { base.settings = parseSettingsRows(r[1].value, base.settings); synced.push(cfg.settings); }
+    if (r[2].status === "fulfilled") { base.promos = parsePromosRows(r[2].value, base.promos); synced.push(cfg.promos); }
+    if (r[3].status === "fulfilled") { base.branches = parseBranchesRows(r[3].value, base.branches); synced.push(cfg.branches); }
 
-    const syncedSheets = [];
-    if (results[0].status === "fulfilled") {
-      base.menu = parseMenuRows(results[0].value, base.menu);
-      syncedSheets.push(sheetsCfg.menu);
+    if (!synced.length) {
+      return { data: base, source: "fallback", sheetId, syncedAt: null,
+        statusMessage: "Таблица недоступна (проверьте доступ «Все, у кого есть ссылка → Читатель»). Показаны встроенные данные." };
     }
-    if (results[1].status === "fulfilled") {
-      base.settings = parseSettingsRows(results[1].value, base.settings);
-      syncedSheets.push(sheetsCfg.settings);
-    }
-    if (results[2].status === "fulfilled") {
-      base.promos = parsePromosRows(results[2].value, base.promos);
-      syncedSheets.push(sheetsCfg.promos);
-    }
-    if (results[3].status === "fulfilled") {
-      base.branches = parseBranchesRows(results[3].value, base.branches);
-      syncedSheets.push(sheetsCfg.branches);
-    }
-
-    if (syncedSheets.length === 0) {
-      return {
-        data: base,
-        source: "fallback",
-        sheetId,
-        syncedAt: null,
-        statusMessage:
-          "Не удалось загрузить Google Таблицу (проверьте доступ «Все, у кого есть ссылка — Читатель»). Показаны резервные данные.",
-      };
-    }
-
-    try {
-      localStorage.setItem(CACHE_KEY, JSON.stringify({ sheetId, ts: Date.now(), data: base }));
-    } catch (_) {
-      // квота localStorage
-    }
-
-    return {
-      data: base,
-      source: "sheets-live",
-      sheetId,
-      syncedAt: new Date(),
-      statusMessage: `Синхронизировано с Google Таблицей (листы: ${syncedSheets.join(", ")})`,
-    };
+    store.set(CACHE_KEY, JSON.stringify({ sheetId, ts: Date.now(), data: base }));
+    return { data: base, source: "sheets-live", sheetId, syncedAt: new Date(),
+      statusMessage: `Синхронизировано с Google Таблицей (${synced.join(", ")})` };
   }
 
   window.MinorisCMS = {
@@ -368,13 +263,10 @@
     getActiveSheetId,
     setCustomSheetId(val) {
       const id = extractSheetId(val);
-      if (id) localStorage.setItem(CUSTOM_SHEET_KEY, id);
-      else localStorage.removeItem(CUSTOM_SHEET_KEY);
-      localStorage.removeItem(CACHE_KEY);
+      if (id) store.set(CUSTOM_SHEET_KEY, id); else store.del(CUSTOM_SHEET_KEY);
+      store.del(CACHE_KEY);
       return id;
     },
-    clearCache() {
-      localStorage.removeItem(CACHE_KEY);
-    },
+    clearCache() { store.del(CACHE_KEY); },
   };
 })();
